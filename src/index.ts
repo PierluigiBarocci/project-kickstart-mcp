@@ -43,7 +43,8 @@ server.registerTool(
 server.registerTool(
   'setup_github_repository',
   {
-    description: `Use this tool ONLY after resolve_github_members has been called and the user has confirmed the member matching. Expects repoName as provided by the user and teamMemberLogins as the GitHub logins already resolved and confirmed. Never infer or guess logins directly from names.`,
+    description: `Use this tool ONLY after resolve_github_members has been called and the user has confirmed the member matching. Expects repoName as provided by the user and teamMemberLogins as the GitHub logins already resolved and confirmed. Never infer or guess logins directly from names.
+    If any step fails, stop immediately without retrying. Explain to the user what went wrong, which step failed, and list what was already created (repo URL and/or team URL if available) so they can manually roll back.`,
     inputSchema: setupGithubRepositorySchema,
   },
   async ({ repoName, teamMemberLogins }) => {

@@ -181,20 +181,14 @@ export const setupGithubRepository = async ({
     )) as { data: GitHubTeam };
 
     // Step 5: Add the team members
-    teamMemberLogins.forEach(async (teamMemberLogin) => {
-      try {
-        await githubClient.request(
-          `PUT /orgs/${templateOwner}/teams/${repoName}/memberships/${teamMemberLogin}`,
-          {
-            role: 'member',
-            headers: GITHUB_HEADERS,
-          },
-        );
-      } catch (error) {
-        console.error('LOG::  ~ error:', error);
-        throw error;
-      }
-    });
+    await Promise.all(
+      teamMemberLogins.map((login) =>
+        githubClient.request(
+          `PUT /orgs/${templateOwner}/teams/${repoName}/memberships/${login}`,
+          { role: 'member', headers: GITHUB_HEADERS },
+        ),
+      ),
+    );
 
     // Step 6: Add the team to the repository
     await githubClient.request(
