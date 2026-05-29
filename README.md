@@ -1,6 +1,6 @@
 # project-kickstart-mcp
 
-MCP server that automates new-project onboarding: creates a GitHub repo from a template, sets up a team with the right permissions - all from a single natural-language command with confirmation.
+🚀 MCP server that automates new-project onboarding: GitHub repo, team, and Slack channel; all from a single natural-language command.
 
 ---
 
@@ -11,6 +11,7 @@ MCP server that automates new-project onboarding: creates a GitHub repo from a t
 - A GitHub organization where you are **Owner** or **Admin**
 - A GitHub repository configured as a template in that organization
 - An MCP-capable client (e.g. [Claude Code](https://code.claude.com/docs/en/overview), [Claude Desktop](https://claude.ai/download))
+- _(Optional)_ A Slack workspace where you can install a bot - required only for the Slack channel step
 
 ---
 
@@ -46,7 +47,7 @@ Edit `.env` with your values:
 GITHUB_TOKEN=...
 GITHUB_ORG=...
 GITHUB_TEMPLATE_REPO=...
-SLACK_BOT_TOKEN=...
+SLACK_BOT_TOKEN=...   # optional - required only for Slack channel creation
 ```
 
 ### GITHUB_ORG
@@ -115,16 +116,16 @@ A **Slack bot token** for your workspace.
 2. Give it a name (e.g. `project-kickstart`) and select your workspace
 3. Go to **OAuth & Permissions** → **Bot Token Scopes** and add:
 
-| Scope | Why |
-|---|---|
-| `users:read` | List workspace members |
+| Scope              | Why                         |
+| ------------------ | --------------------------- |
+| `users:read`       | List workspace members      |
 | `users:read.email` | Read member email addresses |
-| `channels:manage` | Create public channels |
-| `groups:write` | Create private channels |
-| `chat:write` | Post welcome messages |
+| `channels:manage`  | Create public channels      |
+| `groups:write`     | Create private channels     |
+| `chat:write`       | Post welcome messages       |
 
 4. Click **Install to Workspace** at the top of the page and authorize
-5. Copy the **Bot User OAuth Token** (`xoxb-...`) — use it as `SLACK_BOT_TOKEN`
+5. Copy the **Bot User OAuth Token** (`xoxb-...`) - use it as `SLACK_BOT_TOKEN`
 
 ---
 
@@ -163,14 +164,9 @@ Follow the official guide:
 
 ### Example queries
 
-**`resolve_github_members`**
+**`setup_github_repository`**
 
-- _"Who will work on acme-project? Mario Rossi and Giulia Bianchi."_
-- _"Resolve: Marco Ferretti, Sara Conti."_
-
-**`setup_github_repository` (after member confirmation)**
-
-- _"Set up acme-project for: Mario Rossi, Giulia Bianchi."_
+- _"Set up new-client-project for: Mario Rossi, Giulia Bianchi."_
 - _"Create the repo new-client-project for Marco Ferretti."_
 
 ---
