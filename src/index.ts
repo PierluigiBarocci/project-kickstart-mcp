@@ -11,6 +11,11 @@ import {
   setupGithubRepository,
 } from './tools/setup-github.js';
 
+import {
+  fetchSlackMembersSchema,
+  fetchSlackMembers,
+} from './tools/fetch-slack-members.js';
+
 const server = new McpServer({
   name: 'project-kickstart-mcp',
   version: '1.0.0',
@@ -34,6 +39,29 @@ server.registerTool(
           text: `The user asked for the following names: ${names.join(', ')}\n
           These are the GitHub members in the organization:\n
           ${members.map((m) => `${m.login} - ${m.name} - ${m.email}`).join('\n')}`,
+        },
+      ],
+    };
+  },
+);
+
+server.registerTool(
+  'fetch_slack_members',
+  {
+    description: `Fetches all Slack members with id, name, and email.
+    Given the requested names, infer the best match for each using semantic reasoning, assign a confidence level (high/medium/low), and present a confirmation table before proceeding, with the following Headers: "Input Name", "Slack Name", "Slack Email", "Confidence".
+    Use this tool ONLY to resolve people names to Slack members. Do not use it for any other purpose.`,
+    inputSchema: fetchSlackMembersSchema,
+  },
+  async ({ names }) => {
+    const members = await fetchSlackMembers();
+    return {
+      content: [
+        {
+          type: 'text',
+          text: `The user asked for the following names: ${names.join(', ')}\n
+          These are the GitHub members in the organization:\n
+          ${members.map((m) => `${m.id} - ${m.name} - ${m.email}`).join('\n')}`,
         },
       ],
     };

@@ -46,6 +46,7 @@ Edit `.env` with your values:
 GITHUB_TOKEN=...
 GITHUB_ORG=...
 GITHUB_TEMPLATE_REPO=...
+SLACK_BOT_TOKEN=...
 ```
 
 ### GITHUB_ORG
@@ -101,6 +102,29 @@ A **fine-grained personal access token** scoped to your organization.
 | Administration | Read and write | Create repositories inside the organization        |
 
 6. Click **Generate token** and copy the value immediately - GitHub will not show it again.
+
+---
+
+### SLACK_BOT_TOKEN
+
+A **Slack bot token** for your workspace.
+
+#### How to create it
+
+1. Go to **api.slack.com/apps** → **Create New App** → **From scratch**
+2. Give it a name (e.g. `project-kickstart`) and select your workspace
+3. Go to **OAuth & Permissions** → **Bot Token Scopes** and add:
+
+| Scope | Why |
+|---|---|
+| `users:read` | List workspace members |
+| `users:read.email` | Read member email addresses |
+| `channels:manage` | Create public channels |
+| `groups:write` | Create private channels |
+| `chat:write` | Post welcome messages |
+
+4. Click **Install to Workspace** at the top of the page and authorize
+5. Copy the **Bot User OAuth Token** (`xoxb-...`) — use it as `SLACK_BOT_TOKEN`
 
 ---
 
