@@ -2,7 +2,7 @@
   "name": "project-kickstart-mcp",
   "version": "1.0.0",
   "type": "module",
-  "description": "MCP server that automates new-project onboarding: GitHub repo from template, team and permissions, Slack channel with invites and welcome message-via a single natural-language command with confirmation.",
+  "description": "MCP server that automates new-project onboarding: GitHub repo from template, team and permissions, via a single natural-language command with confirmation.",
   "main": "index.js",
   "scripts": {
     "dev": "tsx watch src/index.ts",
