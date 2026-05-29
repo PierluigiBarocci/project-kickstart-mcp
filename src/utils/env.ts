@@ -1,9 +1,9 @@
 import 'dotenv/config';
 
 export const env = {
-  githubToken: process.env.GITHUB_TOKEN,
-  githubOrg: process.env.GITHUB_ORG,
-  githubTemplateRepo: process.env.GITHUB_TEMPLATE_REPO,
+  GITHUB_TOKEN: process.env.GITHUB_TOKEN,
+  GITHUB_ORG: process.env.GITHUB_ORG,
+  GITHUB_TEMPLATE_REPO: process.env.GITHUB_TEMPLATE_REPO,
 };
 
 export const getEnv = (key: keyof typeof env): string => {
